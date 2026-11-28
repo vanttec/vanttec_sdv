@@ -28,3 +28,9 @@ workspace/src/camera_modules
 workspace/src/lidar_camera_calib
 workspace/src/multiCameraProcessing
 workspace/src/multimlprocessing
+workspace/src/sdv_control/config/rutas
+
+workspace/src/sdv_control/config/waypoints_path_IMPULSO1.yaml
+workspace/src/sdv_control/config/waypoints_path_IMPULSO2.yaml
+workspace/src/sdv_control/config/waypoints_path_inc_ELBUENO.yaml
+workspace/src/sdv_control/config/waypoints_path_pruebas copy.yaml

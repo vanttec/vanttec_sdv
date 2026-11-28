@@ -13,7 +13,7 @@ from pathlib import Path
 # CONFIGURACIÓN - COPIA/PEGA TUS DIRECTORIOS AQUÍ
 # ============================================================================
 PCD_FILE = "/home/vanttec/maps/Inc_map/cloudSurf.pcd"
-YAML_FILE = "/home/vanttec/vanttec_sdv/workspace/src/sdv_control/config/waypoints_path.yaml"
+YAML_FILE = "/home/vanttec/vanttec_sdv/workspace/src/sdv_control/config/rutas/waypoints_path_biblio_loop.yaml"
 # ============================================================================
 
 

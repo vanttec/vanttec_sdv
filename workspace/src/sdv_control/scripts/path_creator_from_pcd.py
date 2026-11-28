@@ -18,7 +18,7 @@ from pathlib import Path
 # CONFIGURACIÓN - COPIA/PEGA TUS DIRECTORIOS AQUÍ
 # ============================================================================
 PCD_FILE = "/home/vanttec/maps/Inc_map/cloudSurf.pcd"
-OUTPUT_YAML = "/home/vanttec/vanttec_sdv/workspace/src/sdv_control/config/waypoints_path.yaml"
+OUTPUT_YAML = "/home/vanttec/vanttec_sdv/workspace/src/sdv_control/config/rutas"
 # ============================================================================
 
 def load_pcd(pcd_file):

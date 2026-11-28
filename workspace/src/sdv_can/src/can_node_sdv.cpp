@@ -9,6 +9,10 @@
 #include <algorithm>
 #include <chrono>
 
+// LINEA 67   LEANLA Y RECUERDEN, LO NODIFICAMOS PARA QUE FUNCIONE CON POT DE 50k ohms PERO SE TIENE QUE CAMBIAR EN LA THROTTLE DESPUES 
+//EN VESZ DE HACER ESTA MEXICANDA PLZ
+
+
 using namespace std::chrono_literals;
 
 #define STEER_MOTOR_ID 0x00
@@ -60,7 +64,10 @@ public:
                         throttle_ = 0.;
                     }
                     RCLCPP_ERROR(this->get_logger(), "%f", throttle_);
-                    vanttec::packByte(throttle_msg, 0x05, (uint8_t)(throttle_*180)); // TODO: Change positive throttle canmsg to float too
+                    //DE MANERA TEMPORAL POR EL POT DE 50KOHMS EN VEZ DE 5KOHMS,
+                    //CAMBIAMOS LA ESCALA DE 180 A 18, DESPUES SE TIENE QUE MODIFICAR EN LA THROTTLE
+                    //PORFAVOR Y POR AMOR A DIOS Y TODO LO POSIBLE, CAMBIENLO DESPUES PLZ
+                    vanttec::packByte(throttle_msg, 0x05, (uint8_t)(throttle_*18)); // TODO: Change positive throttle canmsg to float too
                     send_frame(0x406, throttle_msg);
                 }
 

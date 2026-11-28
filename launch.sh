@@ -63,7 +63,7 @@ tmux select-layout tiled
 
 # Pane 0: Start localization
 tmux select-pane -t 0
-tmux send-keys "ros2 launch src/localization_modules/launch/localization.launch.py" Enter
+tmux send-keys "ros2 launch /home/vanttec/vanttec_sdv/workspace/src/localization_modules/launch/localization.launch.py" Enter
 sleep 1
 
 # Pane 1: Launch ROS2 clustering
@@ -110,8 +110,8 @@ tmux send-keys "cd src" Enter
 tmux send-keys 'ros2 service call /sdv/steering/set_mode sdv_msgs/srv/Uint8 "{data: 1}"' Enter
 tmux send-keys 'ros2 service call /sdv/steering/reset_encoder std_srvs/srv/Empty' Enter
 
-# tmux select-pane -t 9
-# tmux send-keys 'ros2 launch tcp_gateway jetson1_server.launch.py' Enter
+ tmux select-pane -t 9
+ tmux send-keys 'ros2 run ros_gui gui' Enter
 
 
 
@@ -125,4 +125,3 @@ tmux -2 attach-session -t $session_name
 
 cd ..
 sudo ip link set down can2
-

@@ -2,7 +2,7 @@
  * @file: stanley_controller_node.cpp
  * @date: August 17, 2023
  * @author: Sebas Mtz
- * @email: sebas.martp@gmail.com
+ * : sebas.martp@gmail.com
  *
  * @brief: Stanley Controller node.
  * -----------------------------------------------------------------------------
