@@ -9,10 +9,6 @@
 #include <algorithm>
 #include <chrono>
 
-// LINEA 67   LEANLA Y RECUERDEN, LO NODIFICAMOS PARA QUE FUNCIONE CON POT DE 50k ohms PERO SE TIENE QUE CAMBIAR EN LA THROTTLE DESPUES 
-//EN VESZ DE HACER ESTA MEXICANDA PLZ
-
-
 using namespace std::chrono_literals;
 
 #define STEER_MOTOR_ID 0x00
@@ -64,10 +60,7 @@ public:
                         throttle_ = 0.;
                     }
                     RCLCPP_ERROR(this->get_logger(), "%f", throttle_);
-                    //DE MANERA TEMPORAL POR EL POT DE 50KOHMS EN VEZ DE 5KOHMS,
-                    //CAMBIAMOS LA ESCALA DE 180 A 18, DESPUES SE TIENE QUE MODIFICAR EN LA THROTTLE
-                    //PORFAVOR Y POR AMOR A DIOS Y TODO LO POSIBLE, CAMBIENLO DESPUES PLZ
-                    vanttec::packByte(throttle_msg, 0x05, (uint8_t)(throttle_*18)); // TODO: Change positive throttle canmsg to float too
+                    vanttec::packByte(throttle_msg, 0x05, (uint8_t)(throttle_*180)); // TODO: Change positive throttle canmsg to float too
                     send_frame(0x406, throttle_msg);
                 }
 
@@ -226,6 +219,13 @@ cansend can0 013#04130C01
         send_frame(0x620, set_zero_msg);
         send_frame(0x620, store_params_msg);
         send_frame(0x000, reboot_encoder_msg);
+
+        // After the encoder is re-zeroed the wheel is, by definition, at 0:
+        // we overwrite the stale setpoint stored in the stepper board.
+        vanttec::CANMessage zero_sp_msg;
+        uint8_t base_msg_id = (STEER_MOTOR_ID & 0b11) << 6;
+        vanttec::packFloat(zero_sp_msg, base_msg_id | 0x01, 0.0);
+        send_frame(0x410, zero_sp_msg);
     }
 
     void set_mode(const std::shared_ptr<sdv_msgs::srv::Uint8::Request> request,
