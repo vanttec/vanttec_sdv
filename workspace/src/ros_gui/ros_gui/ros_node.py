@@ -157,8 +157,8 @@ class RosInterface(Node):
 
             fut = self.reset_encoder_client.call_async(Empty.Request())
             fut.add_done_callback(self._after_reset)
-        else:
 
+        else:
             #set velocity to 0
             msg = Float64()
             msg.data = 0.0
@@ -170,7 +170,7 @@ class RosInterface(Node):
             req.data = 0
             future = self.set_mode_client.call_async(req)
             future.add_done_callback(
-                    lambda f: self.set_mode_response(f, mode)
+                    lambda f: self.set_mode_response(f, 0)
                 )
 
     def _after_reset(self, future):
@@ -184,7 +184,7 @@ class RosInterface(Node):
 
         req = Uint8.Request()
         req.data = 1
-        self.set_mode_client.call_async(req).add_done_callback(lambda f: self.set_mode_response(1))
+        self.set_mode_client.call_async(req).add_done_callback(lambda f: self.set_mode_response(f, 1))
 
 
     def reset_encoder_response(self, future):
